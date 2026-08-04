@@ -19,7 +19,7 @@
     "access_right": "open",
     "related_identifiers": [
       {
-        "identifier": "https://github.com/frankliuf/plosone-reliability-derived-data",
+        "identifier": "https://github.com/frankliuf/brain-mri-reliability-review",
         "relation": "isSupplementTo",
         "resource_type": "software"
       }
