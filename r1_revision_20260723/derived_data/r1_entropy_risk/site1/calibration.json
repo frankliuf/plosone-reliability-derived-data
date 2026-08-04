@@ -1,0 +1,22 @@
+{
+  "voxels_sampled": 10220000,
+  "voxels_per_case": 20000,
+  "temperature": 1.6251540632238743,
+  "pre_scaling": {
+    "ece": 0.0012192464407905408,
+    "ece_foreground": 0.1344712033146413,
+    "nll": 0.009265732020139694,
+    "brier": 0.0028130500577390194,
+    "mean_confidence": 0.9996083378791809,
+    "accuracy": 0.9983896281800392
+  },
+  "post_scaling": {
+    "ece": 0.00038046264947625146,
+    "ece_foreground": 0.11349667529670203,
+    "nll": 0.0069604916498064995,
+    "brier": 0.0026486527640372515,
+    "mean_confidence": 0.998592734336853,
+    "accuracy": 0.9983896281800392
+  },
+  "note": "Confidence ECE/NLL/Brier on uniformly subsampled voxels; ece_foreground restricted to voxels with true or predicted tumor. Temperature fitted on source-site voxel samples only."
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Derived data and analysis code for reliability-aware multi-center brain tumor MRI segmentation with entropy-based review prioritization",
+  "upload_type": "dataset",
+  "description": "This deposit contains de-identified derived tabular data and analysis code supporting a study on reliability-aware multi-center brain tumor MRI segmentation using FeTS 2022. The original MRI images and segmentation annotations are third-party FeTS data and are not redistributed. Included materials comprise site split metadata, per-case segmentation metrics, entropy-based risk scores, source data for tables and figures, analysis scripts, file manifests, and checksums.",
+  "creators": [
+    {
+      "name": "Liu, Feng",
+      "affiliation": "School of Information Engineering, Shandong Youth University of Political Science, Jinan, China",
+      "orcid": "0000-0001-9435-2098"
+    },
+    {
+      "name": "Liu, Yuhui",
+      "affiliation": "Department of Radiology, Shandong Cancer Hospital and Institute, Shandong First Medical University and Shandong Academy of Medical Sciences"
+    },
+    {
+      "name": "Guo, Xiaopei"
+    }
+  ],
+  "keywords": [
+    "brain tumor segmentation",
+    "medical imaging",
+    "FeTS 2022",
+    "uncertainty",
+    "entropy risk",
+    "multi-center MRI",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "notes": "Original FeTS 2022 MRI data and segmentation labels are not redistributed. Researchers should obtain the source imaging data through the official FeTS/Synapse data access procedure."
+}

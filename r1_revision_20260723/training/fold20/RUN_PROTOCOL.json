@@ -1,0 +1,20 @@
+{
+  "run_name": "r1_unet_site20_srcsel",
+  "fold_site": 20,
+  "validation_sites": [
+    16,
+    21
+  ],
+  "train_cases": 1153,
+  "val_cases": 65,
+  "model": "plain UNet base_filters=32 params=17.2M",
+  "loss": "CombinedSegLoss(0.5 Dice + 0.5 CE)",
+  "optimizer": "Adam lr=0.0001 wd=1e-05",
+  "schedule": "epochs=100 patch=[128, 128, 128] steps/epoch=250 batch=2x1 workers=4 (patch-based: RTX 5070 12GB cannot fit full-volume training; validation stays full-volume)",
+  "seed": 20260722,
+  "smoke": false,
+  "checkpoint_selection": "best mean class-index Dice on validation sites only; target site never loaded during training",
+  "torch_version": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070",
+  "timestamp": "2026-07-23T19:03:53"
+}

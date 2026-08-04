@@ -1,0 +1,24 @@
+{
+  "work_line": "eswa_reliable_dss",
+  "task": "entropy_risk_stratification",
+  "source_checkpoint_work_line": "paper1_dtcwt_bottleneck",
+  "source_experiment": "ablation_A_site1_20260524_2359",
+  "fold_site": 1,
+  "num_classes": 4,
+  "top_fraction": 0.05,
+  "neighborhood_iters": 2,
+  "voxel_high_quantile": 0.8,
+  "review_fraction": 0.2,
+  "risk_threshold_source": "non-held-out source cases",
+  "local": {
+    "code_root": "D:\\paper4\\code_shared",
+    "data_root": "D:\\liuf\\data\\processed",
+    "output_dir": "D:\\paper4\\experiments\\eswa_reliable_dss\\ablation_A_site1_entropy_risk"
+  },
+  "server": {
+    "code_root": "C:\\liuf\\code\\code_shared",
+    "checkpoint": "C:\\liuf\\experiments\\flagship_dg\\ablation_A_site1_20260524_2359\\checkpoints\\best_model.pth",
+    "data_root": "C:\\liuf\\data\\processed",
+    "output_dir": "C:\\liuf\\experiments\\eswa_reliable_dss\\ablation_A_site1_entropy_risk"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "threshold_source": "non-held-out source cases",
+  "num_source_cases": 128,
+  "q33": 0.3936389088630676,
+  "q66": 0.4322454730669657,
+  "top_fraction": 0.05,
+  "neighborhood_iters": 2
+}

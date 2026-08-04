@@ -1,0 +1,5 @@
+site,case_id,pred_vol,gt_vol,risk_rank,review_flag,note
+1,--summary--,0,,,0,empty preds (sentinel-covered); near-empty(1-999vx): 0
+18,FeTS2022_01154.nii.gz,39,14911,3.0,True,caught by continuous risk
+18,--summary--,4,,,4,empty preds (sentinel-covered); near-empty(1-999vx): 1
+20,--summary--,0,,,0,empty preds (sentinel-covered); near-empty(1-999vx): 0

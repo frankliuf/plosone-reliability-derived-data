@@ -1,0 +1,73 @@
+[
+  {
+    "site": 1,
+    "inputs": {
+      "entropy_risk_per_case.csv": "3e289128874facb144a5211817dba0ed8830306aab626a7a4a517fa9b0e43db1",
+      "topk_sweep_per_case.csv": "fab794cb11ace4a920e48ac0a2e4cd3a307c6327d9ae542567cbaab5918458b6",
+      "per_case_volumes.csv": "9732bea9d99236ec981d42613000d603a017fcee6cf42095af75a5d762a8f040"
+    },
+    "checkpoints": [
+      "D:\\paper4\\experiments\\revision_r1\\r1_unet_site1_srcsel\\checkpoints\\best_model.pth"
+    ],
+    "n": 511,
+    "sentinel_count": 0,
+    "sentinel_cases": [],
+    "budget_m": 103,
+    "reviewed": 103,
+    "overflow": false,
+    "actual_review_fraction": 0.20156555772994128,
+    "scorable_cases": 511,
+    "excluded_from_continuous": 0,
+    "output": "D:\\paper4\\A Reliable Intelligent Decision-Support System_mri_segmentation_20260721\\02_editorial_decisions_and_revision\\plos_rejection_revision_20260721\\experiment_outputs\\unified\\unified_per_case_site1.csv",
+    "output_sha256": "544508c3073fd49533a530b1ae5f6a72b223ffe004f735d5ff978088c0a7b574"
+  },
+  {
+    "site": 18,
+    "inputs": {
+      "entropy_risk_per_case.csv": "335e19491210a56502de8b0ffc76ed9c8ce85fb6388c5bffbf586bdce17ebb55",
+      "topk_sweep_per_case.csv": "4ba7b1d65fb1305a5682cd73db89b513ed0a58f34e7ba421178d30e67c4f6b5c",
+      "per_case_volumes.csv": "d7eb34f0a1e589db80abdf27673781beddedc51250db81e45b4d57e2729f6f33"
+    },
+    "checkpoints": [
+      "D:\\paper4\\experiments\\revision_r1\\r1_unet_site18_srcsel\\checkpoints\\best_model.pth"
+    ],
+    "n": 382,
+    "sentinel_count": 4,
+    "sentinel_cases": [
+      "FeTS2022_00540.nii.gz",
+      "FeTS2022_00684.nii.gz",
+      "FeTS2022_01628.nii.gz",
+      "FeTS2022_01637.nii.gz"
+    ],
+    "budget_m": 77,
+    "reviewed": 77,
+    "overflow": false,
+    "actual_review_fraction": 0.20157068062827224,
+    "scorable_cases": 378,
+    "excluded_from_continuous": 4,
+    "output": "D:\\paper4\\A Reliable Intelligent Decision-Support System_mri_segmentation_20260721\\02_editorial_decisions_and_revision\\plos_rejection_revision_20260721\\experiment_outputs\\unified\\unified_per_case_site18.csv",
+    "output_sha256": "1f5912f75c88cc2bbc314315beeeda1f0194bd1dfdc4abe69ae69ab0e02b9bfc"
+  },
+  {
+    "site": 20,
+    "inputs": {
+      "entropy_risk_per_case.csv": "8728cb387a495b68d082ab0fb827244a48549bcca6cf37b6eeee3d1d43326e38",
+      "topk_sweep_per_case.csv": "fce5ac5757d111bb00ca54bc096e5fd72d258df70d6796fda21a2a7370a6ff0d",
+      "per_case_volumes.csv": "af48935c9ba09c51f280168f410327ad77b0f2a1fc6574e7386fea2ee0e6dfe4"
+    },
+    "checkpoints": [
+      "D:\\paper4\\experiments\\revision_r1\\r1_unet_site20_srcsel\\checkpoints\\best_model.pth"
+    ],
+    "n": 33,
+    "sentinel_count": 0,
+    "sentinel_cases": [],
+    "budget_m": 7,
+    "reviewed": 7,
+    "overflow": false,
+    "actual_review_fraction": 0.21212121212121213,
+    "scorable_cases": 33,
+    "excluded_from_continuous": 0,
+    "output": "D:\\paper4\\A Reliable Intelligent Decision-Support System_mri_segmentation_20260721\\02_editorial_decisions_and_revision\\plos_rejection_revision_20260721\\experiment_outputs\\unified\\unified_per_case_site20.csv",
+    "output_sha256": "4a3321e790668da49e91a74a2ab1e6380dc8c3ed48d8d0d185066e6280c6f489"
+  }
+]

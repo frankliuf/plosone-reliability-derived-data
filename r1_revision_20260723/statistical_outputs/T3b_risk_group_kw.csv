@@ -1,0 +1,25 @@
+run,risk_group,n,dice_mean_sd
+C_site1,low,199,0.8960 ± 0.0992
+C_site1,medium,178,0.8538 ± 0.1173
+C_site1,high,134,0.7619 ± 0.1508
+C_site1,Kruskal-Wallis,511,p = 1.710e-24
+C_site18,low,52,0.8863 ± 0.1273
+C_site18,medium,120,0.8894 ± 0.0960
+C_site18,high,210,0.7642 ± 0.1816
+C_site18,Kruskal-Wallis,382,p = 5.645e-21
+C_site20,low,10,0.8655 ± 0.1602
+C_site20,medium,13,0.9521 ± 0.0282
+C_site20,high,10,0.9219 ± 0.0416
+C_site20,Kruskal-Wallis,33,p = 8.111e-02
+A_site1,low,191,0.8888 ± 0.0933
+A_site1,medium,160,0.8615 ± 0.1115
+A_site1,high,160,0.7769 ± 0.1536
+A_site1,Kruskal-Wallis,511,p = 7.932e-19
+A_site18,low,53,0.8990 ± 0.0920
+A_site18,medium,121,0.8785 ± 0.1116
+A_site18,high,208,0.7694 ± 0.1770
+A_site18,Kruskal-Wallis,382,p = 4.881e-18
+UNet_site18,low,68,0.8909 ± 0.1018
+UNet_site18,medium,107,0.8827 ± 0.1170
+UNet_site18,high,207,0.7785 ± 0.1729
+UNet_site18,Kruskal-Wallis,382,p = 1.163e-17

@@ -1,0 +1,13 @@
+{
+  "driver": "D:\\paper4\\A Reliable Intelligent Decision-Support System_mri_segmentation_20260721\\02_editorial_decisions_and_revision\\plos_rejection_revision_20260721\\experiments\\run_revision_eval.py",
+  "code_root": "D:\\paper4\\A Reliable Intelligent Decision-Support System_mri_segmentation_20260721\\05_analysis_and_model_code\\shared_code_snapshot\\code_shared_dependency_snapshot",
+  "checkpoint": "D:\\paper4\\experiments\\revision_r1\\r1_unet_site18_srcsel\\checkpoints\\best_model.pth",
+  "data_root": "D:\\liuf\\data\\processed",
+  "model_type": "unet",
+  "fold_site": 18,
+  "seed": 20260721,
+  "num_workers": 4,
+  "torch_version": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070",
+  "timestamp": "2026-07-24T10:23:16"
+}

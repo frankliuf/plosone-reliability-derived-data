@@ -1,0 +1,48 @@
+# Server config — RTX 5880 Ada 48 GB
+# Budget: <= 40 GB VRAM (Feng's requirement)
+# Last updated: 2026-05-24
+
+gpu: "RTX 5880 Ada"
+vram_total: "48 GB"
+vram_budget: "40 GB"
+
+# ── Paths (server absolute) ──
+data_root: "C:/liuf/data/processed"
+output_root: "C:/liuf/experiments"
+
+# ── Data ──
+data:
+  datasets: ["brats2023", "fets2022"]
+  modalities: ["flair", "t1", "t1ce", "t2"]
+  num_workers: 4
+  split_ratio: 0.8
+
+# ── Model ──
+model:
+  in_channels: 4
+  out_channels: 4
+  base_filters: 32
+  dtcwt_levels: 2
+  vib_latent_dim: 128
+  vib_hidden_dim: 256
+
+# ── Training ──
+training:
+  num_epochs: 200
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 4
+  amp: true
+  checkpoint_freq: 50
+  kl_anneal_epochs: 100
+
+# ── Loss weights ──
+loss:
+  alpha_orth: 0.1
+  gamma_phase: 0.05
+  lambda_unc: 0.1
+  domain_lambda: 0.05
+
+# ── Resolution ──
+patch_size: [240, 240, 155]
+use_patching: false

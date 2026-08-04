@@ -1,0 +1,14 @@
+{
+  "fold_site": 18,
+  "risk_definition": "risk_k1 = mean normalized entropy in predicted tumor neighborhood (dilation=2)",
+  "threshold_source": "source-validation Sites 16 and 21 only",
+  "source_case_count": 65,
+  "source_case_list_sha256": "916f7b18a58600afa19e46f3b67218f4388ab4de6936c48379484ae508889fa5",
+  "checkpoint_sha256": "67748324fcd3b549f143e297205c2aa315f6574d6b59c6bf06cff97a5ba731f9",
+  "q33": 0.042681774745384767,
+  "q66": 0.052368236084779064,
+  "sentinel_tau": 0,
+  "review_budget_fraction": 0.2,
+  "generator": "analysis/freeze_protocol.py v1",
+  "timestamp": "2026-08-03T23:28:26"
+}
