@@ -6,7 +6,7 @@ Prepared local repository:
 
 Suggested GitHub repository:
 
-`https://github.com/frankliuf/plosone-reliability-derived-data`
+`https://github.com/frankliuf/brain-mri-reliability-review`
 
 ## Recommended method
 
@@ -15,7 +15,7 @@ GitHub no longer accepts account passwords for command-line Git pushes over HTTP
 ## Create the repository on GitHub
 
 1. Log in as `frankliuf`.
-2. Create a new public repository named `plosone-reliability-derived-data`.
+2. Create a new public repository named `brain-mri-reliability-review`.
 3. Do not initialize it with a README, .gitignore, or license because these files already exist locally.
 
 ## Push with a Personal Access Token
@@ -25,9 +25,9 @@ Create a fine-grained Personal Access Token for the repository with Contents: Re
 ```powershell
 cd D:\paper4\public_deposits\plosone_reliability_derived_data_20260605
 $env:GITHUB_TOKEN="your_token_here"
-git remote set-url origin "https://frankliuf:$env:GITHUB_TOKEN@github.com/frankliuf/plosone-reliability-derived-data.git"
+git remote set-url origin "https://frankliuf:$env:GITHUB_TOKEN@github.com/frankliuf/brain-mri-reliability-review.git"
 git push -u origin main
-git remote set-url origin "https://github.com/frankliuf/plosone-reliability-derived-data.git"
+git remote set-url origin "https://github.com/frankliuf/brain-mri-reliability-review.git"
 Remove-Item Env:\GITHUB_TOKEN
 ```
 
