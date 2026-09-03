@@ -19,6 +19,7 @@ Outputs: statistical_outputs_extended/U1_unified_risk_stats.csv,
 """
 from __future__ import annotations
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -27,13 +28,12 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-REPO = Path(__file__).resolve().parents[3]
-REV = REPO / "02_editorial_decisions_and_revision" / "plos_rejection_revision_20260721"
-sys.path.insert(0, str(REV / "experiments"))
+PKG = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PKG / "analysis_code"))
 import rads_protocol as rp  # noqa: E402
 
-OUT = REV / "statistical_outputs_extended"
-SITES = (1, 18, 20)
+OUT = PKG / "statistical_outputs"
+SITES = (1, 18, 20, 4)
 DICE_T = (0.60, 0.65, 0.70, 0.75)
 FN_ML = (1, 2, 5, 10)
 RNG = np.random.default_rng(20260725)
@@ -54,9 +54,10 @@ def auc(scores, is_pos):
 
 
 def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
     t1, t2, lines = [], [], ["# Unified R1 statistics (post-sentinel)", ""]
     for site in SITES:
-        df = pd.read_csv(REV / "experiment_outputs" / "unified" / f"unified_per_case_site{site}.csv")
+        df = pd.read_csv(PKG / "derived_data" / "unified" / f"unified_per_case_site{site}.csv")
         sent = df["sentinel_flag"].astype(bool).to_numpy()
         review = df["review_flag"].astype(bool).to_numpy()
         actual_frac = float(review.mean())
@@ -99,12 +100,14 @@ def main() -> None:
                        "ppv": m["ppv"], "npv": m["npv"], "enrichment": m["enrichment"],
                        "fisher_p": fisher_p})
 
-        # ---- descriptive strata + KW
-        q33, q66 = np.nanquantile(risk[mask], [1 / 3, 2 / 3])
+        # ---- descriptive strata + KW (source-derived frozen thresholds)
+        thr = json.loads((PKG / "derived_data" / "thresholds_frozen" / f"risk_thresholds_fold{site}.json").read_text(encoding="utf-8"))
+        q33, q66 = thr["q33"], thr["q66"]
         g = pd.cut(pd.Series(risk), [-np.inf, q33, q66, np.inf], labels=["low", "medium", "high"])
         groups = [df.loc[(g == x) & mask, "dice_mean"] for x in ("low", "medium", "high")]
         kw = stats.kruskal(*groups)
-        lines += [f"## Site {site}",
+        site_heading = f"Site {site}" + (" (post-freeze confirmation)" if site == 4 else "")
+        lines += [f"## {site_heading}",
                   f"- scorable {mask.sum()}/{len(df)} (excluded sentinel {n_excl}); "
                   f"Pearson r={pr:.3f} (p={pp:.1e}), AUC={auc_v:.3f}, KW p={kw.pvalue:.1e}",
                   f"- strata dice (low/med/high): " +

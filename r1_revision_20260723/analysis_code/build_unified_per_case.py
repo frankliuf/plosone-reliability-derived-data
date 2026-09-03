@@ -21,14 +21,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[3]
-REV = REPO / "02_editorial_decisions_and_revision" / "plos_rejection_revision_20260721"
-sys.path.insert(0, str(REV / "experiments"))
+PKG = Path(__file__).resolve().parents[1]
+DATA = PKG / "derived_data"
+sys.path.insert(0, str(PKG / "analysis_code"))
 import rads_protocol as rp  # noqa: E402
 
-SITES = (1, 18, 20)
-SITE_N = {1: 511, 18: 382, 20: 33}
-OUT_DIR = REV / "experiment_outputs" / "unified"
+SITES = (1, 18, 20, 4)
+SITE_N = {1: 511, 18: 382, 20: 33, 4: 47}
+OUT_DIR = DATA / "unified"
 
 
 def sha256(path: Path) -> str:
@@ -36,9 +36,9 @@ def sha256(path: Path) -> str:
 
 
 def load_inputs(site: int) -> tuple[pd.DataFrame, dict]:
-    ev_path = REV / "experiment_outputs" / f"R1_UNet_site{site}_eval" / "entropy_risk_per_case.csv"
-    sw_path = REV / "experiment_outputs" / f"sweep_r1_site{site}" / "topk_sweep_per_case.csv"
-    vo_path = REV / "experiment_outputs" / f"voxel_site{site}" / "per_case_volumes.csv"
+    ev_path = DATA / "r1_entropy_risk" / f"site{site}" / "entropy_risk_per_case.csv"
+    sw_path = DATA / "r1_sweeps" / f"site{site}" / "topk_sweep_per_case.csv"
+    vo_path = DATA / "r1_sweeps" / f"site{site}" / "per_case_volumes.csv"
     for p in (ev_path, sw_path, vo_path):
         if not p.exists():
             raise SystemExit(f"missing input: {p}")
@@ -56,15 +56,10 @@ def load_inputs(site: int) -> tuple[pd.DataFrame, dict]:
         raise SystemExit(f"site {site}: case_id sets differ across inputs")
     if len(ev) != SITE_N[site]:
         raise SystemExit(f"site {site}: expected {SITE_N[site]} cases, got {len(ev)}")
-    # checkpoint consistency across manifests
-    ckpts = set()
-    for folder in (f"R1_UNet_site{site}_eval", f"sweep_r1_site{site}", f"voxel_site{site}"):
-        mpath = REV / "experiment_outputs" / folder / "RUN_MANIFEST.json"
-        if mpath.exists():
-            ckpts.add(json.loads(mpath.read_text(encoding="utf-8")).get("checkpoint", ""))
-    report["checkpoints"] = sorted(ckpts)
-    if len(ckpts) != 1:
-        raise SystemExit(f"site {site}: checkpoint mismatch across inputs: {ckpts}")
+    # The frozen threshold record is the authoritative checkpoint link in
+    # the public payload; raw checkpoints are not redistributed.
+    thr_path = DATA / "thresholds_frozen" / f"risk_thresholds_fold{site}.json"
+    report["checkpoint_sha256"] = json.loads(thr_path.read_text(encoding="utf-8"))["checkpoint_sha256"]
 
     cols_ev = ["case_id", "dice_mean", "dice_WT", "dice_TC", "dice_ET",
                "dice_nested_mean", "fn_voxels"]

@@ -4,6 +4,14 @@ This archive contains de-identified derived data and analysis code supporting th
 
 Reliability-aware multi-center brain tumor MRI segmentation with entropy-based review prioritization
 
+> **Update 2026-09-03:** the prospectively frozen confirmatory extension
+> to three previously untouched FeTS sites (13, 6, and 5) is released
+> under
+> [`confirmatory_extension_20260903/`](confirmatory_extension_20260903/README.md),
+> including the pre-outcome freeze document, full execution log, run
+> protocols, checkpoint hashes, frozen per-case results, and the
+> cross-site summary.
+>
 > **Update 2026-07-23:** the leak-free (R1) results are released under
 > [`r1_revision_20260723/`](r1_revision_20260723/README_R1.md). The R1
 > release uses source-site checkpoint selection and supersedes the

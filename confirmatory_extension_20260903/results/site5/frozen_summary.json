@@ -1,0 +1,180 @@
+{
+  "protocol": {
+    "target_site": 5,
+    "source_validation_sites": [
+      16,
+      21
+    ],
+    "source_case_count": 65,
+    "risk_definition": "risk_k1 mean normalized softmax entropy in predicted WT neighborhood, dilation=2",
+    "sentinel": "predicted WT volume == 0",
+    "review_fraction": 0.2,
+    "checkpoint": "D:\\paper4\\experiments\\revision_r1\\r1_unet_site5_srcsel_confirm_s20260722_rerun3\\checkpoints\\best_model.pth",
+    "checkpoint_sha256": "00b1496bd69cfcaf1a6ca0b55a1cd123be54863371a3bb11dfa8bf0018313f08",
+    "driver_sha256": "6158940cca9a540908028a28e889f71ab39e2af6fcc01f174aa3dba6af19a8a7",
+    "torch_version": "2.11.0+cu128",
+    "timestamp": "2026-09-03T18:35:00"
+  },
+  "summary": {
+    "n": 22,
+    "n_scorable": 22,
+    "n_sentinel": 0,
+    "review_budget": 5,
+    "q33": 0.04293268049756686,
+    "q66": 0.05282639587918917,
+    "nested_dice_mean": 0.8021652100869371,
+    "nested_dice_sd": 0.14623390311072842,
+    "class_index_dice_mean": 0.7579218951016123,
+    "pearson_r": 0.6026636672849609,
+    "pearson_p": 0.0029929026491488037,
+    "pearson_ci": [
+      0.313079208618447,
+      0.7995140950712825
+    ],
+    "spearman_rho": 0.6216826651609261,
+    "spearman_p": 0.002010525803503421,
+    "spearman_ci": [
+      0.29970659319537774,
+      0.8112617546686964
+    ],
+    "auc_lowest_quintile": 0.6941176470588236,
+    "endpoints": {
+      "lowest_quintile_class_index_dice": {
+        "sensitivity": 0.2,
+        "sensitivity_ci": [
+          0.0050507633794680575,
+          0.7164179361180893
+        ],
+        "specificity": 0.7647058823529411,
+        "specificity_ci": [
+          0.5010067267954199,
+          0.9318922595626433
+        ],
+        "ppv": 0.2,
+        "ppv_ci": [
+          0.0050507633794680575,
+          0.7164179361180893
+        ],
+        "npv": 0.7647058823529411,
+        "npv_ci": [
+          0.5010067267954199,
+          0.9318922595626433
+        ],
+        "tp": 1,
+        "fp": 4,
+        "fn": 4,
+        "tn": 13,
+        "failures": 5,
+        "fisher_p": 1.0
+      },
+      "nested_dice_below_0.60": {
+        "sensitivity": 0.25,
+        "sensitivity_ci": [
+          0.006309463209709865,
+          0.8058795503167565
+        ],
+        "specificity": 0.7777777777777778,
+        "specificity_ci": [
+          0.5236272342635199,
+          0.9359079522823335
+        ],
+        "ppv": 0.2,
+        "ppv_ci": [
+          0.0050507633794680575,
+          0.7164179361180893
+        ],
+        "npv": 0.8235294117647058,
+        "npv_ci": [
+          0.565682127155716,
+          0.962014931929374
+        ],
+        "tp": 1,
+        "fp": 4,
+        "fn": 3,
+        "tn": 14,
+        "failures": 4
+      },
+      "tc_dice_below_0.60": {
+        "sensitivity": NaN,
+        "sensitivity_ci": [
+          NaN,
+          NaN
+        ],
+        "specificity": 0.7727272727272727,
+        "specificity_ci": [
+          0.546296376337878,
+          0.9217937396481074
+        ],
+        "ppv": 0.0,
+        "ppv_ci": [
+          0.0,
+          0.5218237501049814
+        ],
+        "npv": 1.0,
+        "npv_ci": [
+          0.8049356770309067,
+          1.0
+        ],
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "tn": 17,
+        "failures": 0
+      },
+      "et_dice_below_0.60": {
+        "sensitivity": 0.2,
+        "sensitivity_ci": [
+          0.0050507633794680575,
+          0.7164179361180893
+        ],
+        "specificity": 0.7647058823529411,
+        "specificity_ci": [
+          0.5010067267954199,
+          0.9318922595626433
+        ],
+        "ppv": 0.2,
+        "ppv_ci": [
+          0.0050507633794680575,
+          0.7164179361180893
+        ],
+        "npv": 0.7647058823529411,
+        "npv_ci": [
+          0.5010067267954199,
+          0.9318922595626433
+        ],
+        "tp": 1,
+        "fp": 4,
+        "fn": 4,
+        "tn": 13,
+        "failures": 5
+      },
+      "fn_volume_at_least_5ml": {
+        "sensitivity": 0.2857142857142857,
+        "sensitivity_ci": [
+          0.08388931830712752,
+          0.5810352571836608
+        ],
+        "specificity": 0.875,
+        "specificity_ci": [
+          0.4734903291247935,
+          0.9968402764687481
+        ],
+        "ppv": 0.8,
+        "ppv_ci": [
+          0.2835820638819105,
+          0.9949492366205319
+        ],
+        "npv": 0.4117647058823529,
+        "npv_ci": [
+          0.18443696178394667,
+          0.6707528460532426
+        ],
+        "tp": 4,
+        "fp": 1,
+        "fn": 10,
+        "tn": 7,
+        "failures": 14
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "run_name": "r1_unet_site5_srcsel_s20260722",
+  "fold_site": 5,
+  "validation_sites": [
+    16,
+    21
+  ],
+  "train_cases": 1164,
+  "val_cases": 65,
+  "model": "plain UNet base_filters=32 params=17.2M",
+  "loss": "CombinedSegLoss(0.5 Dice + 0.5 CE)",
+  "optimizer": "Adam lr=0.0001 wd=1e-05",
+  "schedule": "epochs=100 patch=[128, 128, 128] steps/epoch=250 batch=2x1 workers=4 (patch-based: RTX 5070 12GB cannot fit full-volume training; validation stays full-volume)",
+  "seed": 20260722,
+  "smoke": false,
+  "checkpoint_selection": "best mean class-index Dice on validation sites only; target site never loaded during training",
+  "determinism": {
+    "patch_sampler": "persistent np.random.default_rng(seed) at init; identical patch sequence for identical seed",
+    "torch_manual_seed": 20260722,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false
+  },
+  "provenance_note": "Checkpoints produced before 2026-07-25 used unfixed per-batch patch sampling and are not exactly reproducible from the recorded seed. The fixed sampler in this file governs future and multi-seed runs. Original pre-fix code is preserved under baseline_freeze_20260725/code_original/.",
+  "torch_version": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070",
+  "timestamp": "2026-09-03T05:06:23"
+}

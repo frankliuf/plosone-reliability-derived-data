@@ -17,3 +17,9 @@
 - strata dice (low/med/high): 0.905 (n=13) / 0.904 (n=17) / 0.810 (n=3)
 
 - sentinel: 0 cases []; 0 of them also in lowest-quintile; all included in review (overflow=False)
+
+## Site 4 (post-freeze confirmation)
+- scorable 47/47 (excluded sentinel 0); Pearson r=0.752 (p=1.1e-09), AUC=0.846, KW p=4.5e-05
+- strata dice (low/med/high): 0.911 (n=4) / 0.896 (n=13) / 0.691 (n=30)
+
+- sentinel: 0 cases []; 0 of them also in lowest-quintile; all included in review (overflow=False)

@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "title": "Reliability-aware multi-center brain tumor MRI segmentation with entropy-based review prioritization: R1 derived data and analysis code",
+    "upload_type": "dataset",
+    "description": "Derived, de-identified per-case results and analysis code for the manuscript 'Reliability-aware multi-center brain tumor MRI segmentation with entropy-based review prioritization'. Includes unified entropy-risk outputs for representative FeTS leave-one-site-out Sites 1, 18, and 20 plus post-freeze confirmation Site 4; source-validation sweeps from Sites 16 and 21; frozen fold-specific source-derived thresholds; complete review-policy confusion matrices with exact 95% confidence intervals; cross-metric and prediction-volume sensitivity analyses; eight-pass flip-TTA results; voxel-level localization controls; multi-seed outputs for Sites 1 and 18; analysis scripts, protocol tests, and run manifests. Raw MRI data remain governed by the FeTS data-use terms and are not redistributed.",
+    "creators": [
+      {"name": "Liu, Feng"},
+      {"name": "Zhao, Lei"}
+    ],
+    "keywords": [
+      "brain tumor segmentation",
+      "multi-center MRI",
+      "predictive entropy",
+      "uncertainty estimation",
+      "quality control",
+      "review prioritization",
+      "leave-one-site-out",
+      "FeTS",
+      "reliability evaluation"
+    ],
+    "license": "CC-BY-4.0",
+    "version": "R1.2.0-bmc",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/frankliuf/brain-mri-reliability-review",
+        "relation": "isSupplementTo",
+        "resource_type": "software"
+      }
+    ],
+    "notes": "DOI registration must be performed by the repository owner on Zenodo. This metadata matches the synchronized R1.2.0-bmc deposit payload as of 2026-08-07."
+  }
+}

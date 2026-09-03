@@ -1,55 +1,77 @@
-# R1 revision data release (2026-07-23)
+# R1.2 BMC submission data release (2026-08-07)
 
-> **Update 2026-07-25 (sentinel round):** adds the empty-prediction
-> sentinel and unified statistics. Key changes: empty predictions now
-> carry `risk_score = NaN` and are force-flagged by the sentinel
-> (four Site 18 cases, incl. FeTS2022_01628); the composite
-> sentinel-first review policy uses a fixed budget with the actual
-> review fraction; continuous statistics are computed on scorable
-> (non-sentinel) cases (Site 18: r = 0.687 after excluding 4 sentinel
-> cases; previously 0.549 with them included). See
-> `derived_data/unified/` and `statistical_outputs/U1/U2`.
-
-This subtree adds the leak-free (R1) results to the public derived-data
-package. It accompanies the manuscript
+This directory is the synchronized derived-data and analysis-code
+payload for the manuscript:
 
 > Reliability-aware multi-center brain tumor MRI segmentation with
 > entropy-based review prioritization
 
-## What is new relative to the 2026-06-05 release
+## Evidence boundary
 
-| Area | 2026-06-05 (archived) | 2026-07-23 (R1) |
-|---|---|---|
-| Model selection | validation Dice on the target site | source-site validation (Sites 16+21), target used once |
-| Backbone | PFGD/Mode C variants + archived UNet | plain 3D UNet (17.2M), patch-trained |
-| Risk aggregation | top-5% entropy | neighborhood mean, selected on source-validation |
-| Effect of selection bias | not reported | measured: 1.3-1.8 Dice points (Section 5.2) |
+- The primary model is a plain 3D UNet with source-only checkpoint
+  selection on FeTS Sites 16 and 21.
+- Sites 1, 18, and 20 are representative held-out evaluation sites.
+- Site 4 is a post-freeze confirmation fold and had no role in checkpoint
+  selection, aggregation-rule selection, sentinel definition, or
+  threshold estimation.
+- Archived target-selected models are retained only as explicitly
+  caveated exploratory evidence.
 
-The archived 2026-06-05 results remain available in the parent folder
-and are cited in the manuscript as historical exploratory evidence with
-the checkpoint-selection caveat above.
+## Frozen reliability protocol
+
+- Continuous risk is `risk_k1`: mean normalized predictive entropy in
+  the predicted-tumor neighborhood with dilation 2.
+- Fold-specific Q33/Q66 thresholds are derived only from source-validation
+  Sites 16 and 21.
+- Fully empty predictions have `risk_score = NaN` and are force-flagged
+  by the sentinel.
+- The composite simulated-review policy uses
+  `M = ceil(0.20 * N)`, sentinels first, followed by the highest-risk
+  scorable cases.
 
 ## Contents
 
-- `derived_data/r1_entropy_risk/site{1,18,20}/` — per-case entropy-risk
-  CSV/JSON, summaries, risk thresholds, calibration, run manifests.
-- `derived_data/r1_sweeps/` — aggregation-fraction sweeps for the three
-  target sites and for the source-validation sites (16/21) of each fold;
-  includes per-case GT/predicted region volumes.
-- `derived_data/r1_tta/site{1,18}/` — eight-pass flip-TTA per-case scores.
-- `training/fold{1,18,20}/` — training protocol, per-epoch metrics,
-  summaries of the R1 runs.
-- `statistical_outputs/` — all statistical tables (T1-T11, R1, V1 voxel
-  controls, V2 absolute failure endpoints, T10 TTA comparisons).
-- `analysis_code/` — every script used to produce these outputs.
+- `derived_data/r1_entropy_risk/site{1,18,20,4}/`: per-case entropy-risk
+  outputs, calibration summaries, and run manifests.
+- `derived_data/r1_sweeps/`: target-site aggregation sweeps and
+  source-validation sweeps for Sites 16/21 in each fold.
+- `derived_data/thresholds_frozen/`: authoritative fold-specific source
+  thresholds and provenance.
+- `derived_data/unified/`: one per-case table per evaluation site plus a
+  hash-based merge report.
+- `training/fold{1,18,20,4}/`: training protocols, epoch metrics, and run
+  summaries. Checkpoints are identified by SHA-256 in the provenance
+  files but are not duplicated in this deposit.
+- `statistical_outputs/`: manuscript and sensitivity-analysis tables,
+  including U1--U5 for Sites 1/18/20/4. U3 contains TP/FP/FN/TN and
+  exact 95% Clopper--Pearson intervals for sensitivity, specificity,
+  PPV, and NPV.
+- `analysis_code/`: scripts and protocol tests used to construct and
+  audit the release.
 
-Voxel-level entropy/error arrays (voxels_site*.npz, ~900 MB) are not
-hosted here for size reasons; they are exactly reproducible from the
-checkpoints with `analysis_code/run_voxel_localization_eval.py`.
+Large voxel-level arrays (`voxels_site*.npz`) are omitted for size. The
+included manifests and analysis scripts document how to reproduce them
+from the identified checkpoints and governed FeTS inputs.
 
-## Provenance
+## Key BMC closeout corrections
 
-All scripts record code root, checkpoint, data root, seeds, and library
-versions in `RUN_MANIFEST.json` / `RUN_PROTOCOL.json`. Verification:
-`analysis_code/verify_eval_pipeline.py` (5-gate pre-run checks; see the
-verification report in the manuscript repository).
+- Site 18 risk strata use 378 scorable cases; four empty-prediction
+  sentinels are reported separately and never assigned to the low-risk
+  group.
+- Site 4 is included in the unified outputs and anti-leakage tests.
+- Review-policy output includes complete operating characteristics and
+  exact confidence intervals, not Fisher's exact test alone.
+
+## Public repository status
+
+This directory is the release payload for version `R1.2.0-bmc`. The
+authors elected to cite the public GitHub project repository without a
+Zenodo DOI. Before manuscript submission, synchronize this complete
+directory with:
+
+https://github.com/frankliuf/brain-mri-reliability-review
+
+The public copy must include the Site 4 confirmation fold, corrected
+Site 18 sentinel-separated summaries, authoritative source-derived
+thresholds, U1--U5 outputs, protocol tests, README, and checksum
+manifest.

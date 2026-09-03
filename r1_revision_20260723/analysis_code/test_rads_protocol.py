@@ -3,7 +3,7 @@
 """
 B6: unit tests for the RADS protocol (plain asserts, no pytest required).
 
-Six frozen tests (MODIFICATION_WORK_SPEC):
+Seven frozen tests (MODIFICATION_WORK_SPEC):
   1 empty prediction -> sentinel + review + NaN risk
   2 NaN excluded from continuous statistics
   3 budget exactness + 01628 flagged
@@ -19,9 +19,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[3]
-REV = REPO / "02_editorial_decisions_and_revision" / "plos_rejection_revision_20260721"
-sys.path.insert(0, str(REV / "experiments"))
+PKG = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PKG / "analysis_code"))
 import rads_protocol as rp  # noqa: E402
 
 RESULTS = []
@@ -50,7 +49,7 @@ def test2_nan_excluded():
 
 
 def test3_budget_and_01628():
-    df = pd.read_csv(REV / "experiment_outputs" / "unified" / "unified_per_case_site18.csv")
+    df = pd.read_csv(PKG / "derived_data" / "unified" / "unified_per_case_site18.csv")
     pol = rp.composite_review(df["risk_score"].fillna(-np.inf), df["sentinel_flag"], k=0.20)
     n = len(df)
     m = max(1, int(np.ceil(0.20 * n)))
@@ -61,8 +60,8 @@ def test3_budget_and_01628():
 
 
 def test4_normal_risk_unchanged():
-    uni = pd.read_csv(REV / "experiment_outputs" / "unified" / "unified_per_case_site18.csv")
-    base = pd.read_csv(REV / "experiment_outputs" / "sweep_r1_site18" / "topk_sweep_per_case.csv")
+    uni = pd.read_csv(PKG / "derived_data" / "unified" / "unified_per_case_site18.csv")
+    base = pd.read_csv(PKG / "derived_data" / "r1_sweeps" / "site18" / "topk_sweep_per_case.csv")
     m = uni.merge(base[["case_id", "risk_k1"]], on="case_id", suffixes=("", "_base"))
     normal = m[~m["sentinel_flag"]].head(5)
     diffs = (normal["risk_score"] - normal["risk_k1"]).abs().max()
@@ -71,17 +70,24 @@ def test4_normal_risk_unchanged():
 
 def test5_no_risk_k20():
     ok = True
-    for s in (1, 18, 20):
-        df = pd.read_csv(REV / "experiment_outputs" / "unified" / f"unified_per_case_site{s}.csv")
+    for s in (1, 18, 20, 4):
+        df = pd.read_csv(PKG / "derived_data" / "unified" / f"unified_per_case_site{s}.csv")
         ok = ok and ("risk_k20" not in df.columns)
     check("T5 no risk_k20 in unified files", ok)
 
 
 def test6_patch_determinism():
+    import ast
     from torch.utils.data import DataLoader, Dataset
     import torch
-    sys.path.insert(0, str(REV / "experiments"))
-    from train_r1_unet import PatchSampler
+    # Load the exact released PatchSampler class without importing the
+    # training module's private data/model dependencies.
+    train_path = PKG / "analysis_code" / "train_r1_unet.py"
+    tree = ast.parse(train_path.read_text(encoding="utf-8"))
+    node = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "PatchSampler")
+    namespace = {"np": np, "torch": torch}
+    exec(compile(ast.Module(body=[node], type_ignores=[]), str(train_path), "exec"), namespace)
+    PatchSampler = namespace["PatchSampler"]
 
     class Stub(Dataset):
         def __len__(self):
@@ -100,6 +106,24 @@ def test6_patch_determinism():
     check("T6 patch determinism", seq(20260722) == seq(20260722))
 
 
+def test7_threshold_provenance():
+    import json as _json
+    ok_all = True
+    for fold in (1, 18, 20, 4):
+        p = PKG / "derived_data" / "thresholds_frozen" / f"risk_thresholds_fold{fold}.json"
+        thr = _json.loads(p.read_text(encoding="utf-8"))
+        ok = thr["source_case_count"] == 65 and thr["sentinel_tau"] == 0
+        # re-derive from the source sweeps and compare
+        import pandas as _pd
+        df = _pd.concat([_pd.read_csv(PKG / "derived_data" / "r1_sweeps" / f"fold{fold}_valsite{vs}" / "topk_sweep_per_case.csv") for vs in (16, 21)])
+        ok = ok and len(df) == 65
+        import numpy as _np
+        q33, q66 = _np.quantile(df["risk_k1"], [1 / 3, 2 / 3])
+        ok = ok and abs(q33 - thr["q33"]) < 1e-12 and abs(q66 - thr["q66"]) < 1e-12
+        ok_all = ok_all and ok
+    check("T7 thresholds frozen + derived from Sites 16/21 only", ok_all)
+
+
 def main() -> None:
     test1_empty_sentinel()
     test2_nan_excluded()
@@ -107,6 +131,7 @@ def main() -> None:
     test4_normal_risk_unchanged()
     test5_no_risk_k20()
     test6_patch_determinism()
+    test7_threshold_provenance()
     n_fail = sum(1 for _, ok, _ in RESULTS if not ok)
     print(f"\n{len(RESULTS) - n_fail}/{len(RESULTS)} tests passed")
     if n_fail:

@@ -26,10 +26,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-REPO = Path(__file__).resolve().parents[3]
-REV = REPO / "02_editorial_decisions_and_revision" / "plos_rejection_revision_20260721"
-OUT = REV / "statistical_outputs_extended"
-SITES = (1, 18, 20)
+PKG = Path(__file__).resolve().parents[1]
+OUT = PKG / "statistical_outputs"
+SITES = (1, 18, 20, 4)
 RNG = np.random.default_rng(20260802)
 B = 5000
 
@@ -46,20 +45,23 @@ def confusion(df: pd.DataFrame, site: int, endpoint: str, is_fail: np.ndarray) -
     fn = int((~review & is_fail).sum())
     tn = int((~review & ~is_fail).sum())
     sens, sens_ci = (tp / (tp + fn), cp_ci(tp, tp + fn)) if tp + fn else (math.nan, (math.nan, math.nan))
-    spec = tn / (tn + fp) if tn + fp else math.nan
+    spec, spec_ci = (tn / (tn + fp), cp_ci(tn, tn + fp)) if tn + fp else (math.nan, (math.nan, math.nan))
     ppv, ppv_ci = (tp / (tp + fp), cp_ci(tp, tp + fp)) if tp + fp else (math.nan, (math.nan, math.nan))
-    npv = tn / (tn + fn) if tn + fn else math.nan
+    npv, npv_ci = (tn / (tn + fn), cp_ci(tn, tn + fn)) if tn + fn else (math.nan, (math.nan, math.nan))
     fisher_p = float(stats.fisher_exact([[tp, fp], [fn, tn]])[1])
     return {"site": site, "endpoint": endpoint, "tp": tp, "fp": fp, "fn": fn, "tn": tn,
             "sensitivity": sens, "sens_ci": f"[{sens_ci[0]:.3f}, {sens_ci[1]:.3f}]",
-            "specificity": spec, "ppv": ppv, "ppv_ci": f"[{ppv_ci[0]:.3f}, {ppv_ci[1]:.3f}]",
-            "npv": npv, "review_fraction": float(review.mean()), "fisher_p": fisher_p}
+            "specificity": spec, "spec_ci": f"[{spec_ci[0]:.3f}, {spec_ci[1]:.3f}]",
+            "ppv": ppv, "ppv_ci": f"[{ppv_ci[0]:.3f}, {ppv_ci[1]:.3f}]",
+            "npv": npv, "npv_ci": f"[{npv_ci[0]:.3f}, {npv_ci[1]:.3f}]",
+            "review_fraction": float(review.mean()), "fisher_p": fisher_p}
 
 
 def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
     cm_rows, xmetric_rows, vol_rows = [], [], []
     for site in SITES:
-        df = pd.read_csv(REV / "experiment_outputs" / "unified" / f"unified_per_case_site{site}.csv")
+        df = pd.read_csv(PKG / "derived_data" / "unified" / f"unified_per_case_site{site}.csv")
         # 1) confusion matrix
         thr20 = df["dice_mean"].quantile(0.20)
         cm_rows.append(confusion(df, site, f"lowest-quintile class-index Dice (primary)", (df["dice_mean"] <= thr20).to_numpy()))
